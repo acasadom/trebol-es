@@ -1,0 +1,22 @@
+name: latest trebol
+
+# Runs the tests against the newest published trebol, so a release that
+# breaks these rules shows up within a week, not when the repo is next touched.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save trebol@latest
+      - run: npx trebol --version
+      - run: npm test
